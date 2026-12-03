@@ -23,6 +23,11 @@ ctrlc = { version = "=3.5.2", optional = true }
 [target.'cfg(target_os="linux")'.dependencies]
 fuser = { git = "https://github.com/cberner/fuser", rev = "1f45dc321bb8ddac892d667e02fa1d12ca73b168", optional = true } # pinned to last non-slop version
 
+# apple-xar needs xz2, we need liblzma-sys (for arm filters in payload.bin), it uses lzma-sys. We vendor xz2 till it switches to the newer lib
+[patch.crates-io]
+xz2 = { path = "vendor/xz2" }
+
+
 [profile.dev.package."*"]
 # Set the default for dependencies in Development mode.
 opt-level = 3

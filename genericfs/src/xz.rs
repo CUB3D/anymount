@@ -3,7 +3,7 @@
 use std::io::Read;
 
 use memmap2::Mmap;
-use xz::read::XzDecoder;
+use liblzma::read::XzDecoder;
 
 use crate::file_ref::FileRef;
 use crate::generic_fs_props::GenFSProps;

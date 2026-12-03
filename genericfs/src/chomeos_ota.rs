@@ -10,7 +10,7 @@ use anyhow::Context;
 use memmap2::Mmap;
 use parse::{be_u32, le_u32, take, be_u64};
 use prost::Message;
-use xz::read::XzDecoder;
+use liblzma::read::XzDecoder;
 
 pub mod chromeos_update_engine {
     include!(concat!(env!("OUT_DIR"), "/chromeos_update_engine.rs"));
